@@ -9,7 +9,7 @@ import Charts
 import SwiftUI
 
 struct DailySalesChart: View {
-    @Binding var scrollPosition: TimeInterval
+    @Binding var scrollPosition: Date
 
     var body: some View {
         Chart {
@@ -59,13 +59,9 @@ struct MonthlySalesChart: View {
 
 struct SalesDetails: View {
     @State private var timeRange: TimeRange = .last30Days
-    @State var scrollPositionTimeInterval: TimeInterval =
-        SalesData.last365Days.last!.day.addingTimeInterval(-1 * 3600 * 24 * 30).timeIntervalSinceReferenceDate
+    @State var scrollPositionStart =
+        SalesData.last365Days.last!.day.addingTimeInterval(-1 * 3600 * 24 * 30)
 
-    var scrollPositionStart: Date {
-        Date(timeIntervalSinceReferenceDate: scrollPositionTimeInterval)
-    }
-    
     var scrollPositionEnd: Date {
         scrollPositionStart.addingTimeInterval(3600 * 24 * 30)
     }
@@ -98,7 +94,7 @@ struct SalesDetails: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
 
-                    DailySalesChart(scrollPosition: $scrollPositionTimeInterval)
+                    DailySalesChart(scrollPosition: $scrollPositionStart)
                         .frame(height: 240)
                 case .last12Months:
                     Text("\(SalesData.last12MonthsTotal, format: .number) Pancakes")
