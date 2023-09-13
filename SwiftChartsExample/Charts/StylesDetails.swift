@@ -51,7 +51,7 @@ struct StylesDetailsChart: View {
             .opacity(element.name == (selectedStyle?.name ?? mostSold.name) ? 1 : 0.3)
         }
         .chartLegend(alignment: .center, spacing: 18)
-        .chartAngleSelection($selectedSales)
+        .chartAngleSelection(value: $selectedSales)
         .scaledToFit()
         #if os(macOS)
         .transaction {
@@ -61,7 +61,7 @@ struct StylesDetailsChart: View {
 
         .chartBackground { chartProxy in
             GeometryReader { geometry in
-                let frame = geometry[chartProxy.plotAreaFrame]
+                let frame = geometry[chartProxy.plotFrame!]
                 VStack {
                     Text("Most Sold Style")
                         .font(.callout)
